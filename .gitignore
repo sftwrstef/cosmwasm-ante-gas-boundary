@@ -1,0 +1,41 @@
+# Go build artifacts
+*.exe
+*.out
+*.test
+*.prof
+/vendor/
+/dist/
+
+# Go workspace
+go.work.sum
+
+# Environment files
+.env
+.env.local
+*.env
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Test output and coverage
+coverage.out
+coverage.html
+*.coverprofile
+
+# Binary output
+bin/
+build/
+
+# Local notes (add your own scratch files here)
+scratch/
+notes/local/
