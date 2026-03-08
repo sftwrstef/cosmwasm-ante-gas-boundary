@@ -90,7 +90,7 @@ xion-gas-accounting-bypass/
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | Affected component    | [`x/abstractaccount/ante.go`](https://github.com/burnt-labs/abstract-account/blob/main/x/abstractaccount/ante.go)                   |
 | Affected repository   | [`burnt-labs/abstract-account`](https://github.com/burnt-labs/abstract-account)                                                     |
-| Affected commit       | [pin to reviewed commit hash]                                                                                                        |
+| Affected commit       | [`f37a9c9`](https://github.com/burnt-labs/abstract-account/commit/f37a9c9cd87adb776856a09f846c1e17fc5808fe) (2025-07-25)                                                 |
 | Reproducibility       | Confirmed via Go test in `poc/`                                                                                                      |
 
 ---
