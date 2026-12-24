@@ -135,11 +135,20 @@ transaction. The defender cost is bounded by the full CosmWasm execution cost
 of the targeted contracts.
 
 The Wasm execution gas is discarded from the parent meter rather than
-reconciled. The uncharged amount equals the gas consumed by the sudo call,
+reconciled. The uncharged amount grows with the gas consumed by the sudo call,
 which scales with contract complexity toward the configured `sudoWithGasLimit`
-cap (potentially in the range of millions of gas per transaction). The figures
-in this write-up are illustrative; no measurement from a published test run is
-included here.
+cap (potentially in the range of millions of gas per transaction).
+
+In the author's local test at [`ae5211a`](https://github.com/burnt-labs/abstract-account/commit/ae5211abb25784bd56980a527f110cf2b99578fd):
+
+| Measurement                         | Gas    |
+|-------------------------------------|--------|
+| Used by the CosmWasm call           | 66,140 |
+| Charged to the parent meter         | 5,446  |
+| Difference (uncharged)              | 60,694 |
+
+The test is not published in this repository. The larger numbers below are
+illustrative, not measured.
 
 At 2M gas per transaction with a mempool admission limit of, say, 10,000
 concurrent transactions, an attacker can impose the equivalent of 20 billion
@@ -168,9 +177,8 @@ if err == nil {
 }
 ```
 
-Upstream added this charge on the success path on 2026-03-31
+On 2026-03-31, upstream added a parent-meter charge after a successful call
 ([`288466f`](https://github.com/burnt-labs/abstract-account/commit/288466f7de2e2a3b535860ae1759eb06011e2a9e)).
-That change does not charge the parent meter when the sudo call returns an error.
 
 Key points:
 

@@ -12,10 +12,10 @@ an attacker can submit transactions that cause validators to perform
 unbounded Wasm compute work while paying only a small, predictable fee
 based on base account validation cost — not on actual execution cost.
 
-The finding was identified through static analysis. No runnable test is
-published here; `poc/` contains an outline of one, and the gas figures below
-are illustrative, not measurements from a published test run. The finding was reported privately through a bug bounty
-program and closed on asset-scope grounds. It is published here as
+The finding was identified through static analysis and confirmed with a Go
+test that the author runs locally. That test is not published here; `poc/`
+contains an outline of it. The finding was reported privately through a bug
+bounty program and closed on asset-scope grounds. It is published here as
 defensive security research.
 
 ---
@@ -61,7 +61,7 @@ See [`docs/technical-writeup.md`](docs/technical-writeup.md) for full analysis.
 |-------------------|------------------------------------------------------------------------|
 | Attack cost       | Base fee for a minimal valid transaction                               |
 | Validator cost    | Full CosmWasm execution cost, including heavy contract instantiation   |
-| Gas discrepancy   | Wasm execution gas is dropped from the parent meter; the uncharged amount scales with the sudo call cost, up to the configured gas cap |
+| Gas discrepancy   | 60,694 gas uncharged in the author's local test at [`ae5211a`](https://github.com/burnt-labs/abstract-account/commit/ae5211abb25784bd56980a527f110cf2b99578fd): 66,140 used by the contract call, 5,446 charged to the parent meter |
 | Affected phase    | `CheckTx` (mempool admission) and `DeliverTx` (block execution)        |
 | Privileged access | None required                                                          |
 | On-chain state    | No persistent state corruption — pure liveness / DoS vector            |
@@ -92,7 +92,7 @@ cosmwasm-ante-gas-boundary/
 | Affected component    | [`x/abstractaccount/ante.go`](https://github.com/burnt-labs/abstract-account/blob/main/x/abstractaccount/ante.go)                   |
 | Affected repository   | [`burnt-labs/abstract-account`](https://github.com/burnt-labs/abstract-account)                                                     |
 | Affected commit       | [`f37a9c9`](https://github.com/burnt-labs/abstract-account/commit/f37a9c9cd87adb776856a09f846c1e17fc5808fe) (2025-07-25)                                                 |
-| Reproducibility       | Test outline in `poc/`; no runnable test published                                                                                   |
+| Reproducibility       | Author's local Go test, rerun 2026-12-24 at [`ae5211a`](https://github.com/burnt-labs/abstract-account/commit/ae5211abb25784bd56980a527f110cf2b99578fd), where `ante.go` is identical to `f37a9c9`. Test not published; outline in `poc/` |
 
 ---
 
@@ -107,9 +107,8 @@ cosmwasm-ante-gas-boundary/
 - **2026-03-31 — Upstream change:** `burnt-labs/abstract-account` added a
   parent-meter gas charge after a successful `sudoWithGasLimit` call
   ([`288466f`](https://github.com/burnt-labs/abstract-account/commit/288466f7de2e2a3b535860ae1759eb06011e2a9e)),
-  first tagged in `v0.1.5`. The error path still returns without charging the
-  parent meter. The commit does not reference this research, and no connection
-  is claimed.
+  first tagged in `v0.1.5`. The commit does not reference this research, and
+  no connection is claimed.
 
 See [`docs/disclosure-status.md`](docs/disclosure-status.md) for the full
 statement.
