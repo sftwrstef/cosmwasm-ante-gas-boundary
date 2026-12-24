@@ -10,7 +10,7 @@ of this finding.
 | Date     | Event                                                                                       |
 |----------|---------------------------------------------------------------------------------------------|
 | 2026-03-05 | Initial vulnerability research conducted. Root cause identified via static analysis of `ante.go`. |
-| 2026-03-05 | Local reproduction test written. The runnable test is not published; `poc/ante_dos_test.go` is an outline.                                    |
+| 2026-03-05 | Reproduction approach outlined (`poc/ante_dos_test.go`); no runnable test published.                                    |
 | 2026-03-06 | Private report submitted through bug bounty platform (Immunefi).                                  |
 | 2026-03-06 | Triage result received. Submission closed on asset-scope grounds. Technical finding not disputed.  |
 | 2026-03-08 | Decision made to publish as independent security research.                                         |

@@ -134,11 +134,12 @@ The attack cost is bounded by the base fee and minimum gas price for a valid
 transaction. The defender cost is bounded by the full CosmWasm execution cost
 of the targeted contracts.
 
-In local baseline testing (test not published here), a single transaction path discards
-approximately **60,694 gas** from the parent meter. With a contract designed
-to maximize compute in its sudo entrypoint, this gap scales toward the
-configured `sudoWithGasLimit` cap, which may be in the range of **2M+ gas**
-per transaction.
+The Wasm execution gas is discarded from the parent meter rather than
+reconciled. The uncharged amount equals the gas consumed by the sudo call,
+which scales with contract complexity toward the configured `sudoWithGasLimit`
+cap (potentially in the range of millions of gas per transaction). The figures
+in this write-up are illustrative; no measurement from a published test run is
+included here.
 
 At 2M gas per transaction with a mempool admission limit of, say, 10,000
 concurrent transactions, an attacker can impose the equivalent of 20 billion

@@ -12,9 +12,9 @@ an attacker can submit transactions that cause validators to perform
 unbounded Wasm compute work while paying only a small, predictable fee
 based on base account validation cost — not on actual execution cost.
 
-The finding was identified through static analysis. The gas figures below
-come from local testing; that test is not published here, and `poc/` contains
-an outline of it. The finding was reported privately through a bug bounty
+The finding was identified through static analysis. No runnable test is
+published here; `poc/` contains an outline of one, and the gas figures below
+are illustrative, not measurements from a published test run. The finding was reported privately through a bug bounty
 program and closed on asset-scope grounds. It is published here as
 defensive security research.
 
@@ -61,7 +61,7 @@ See [`docs/technical-writeup.md`](docs/technical-writeup.md) for full analysis.
 |-------------------|------------------------------------------------------------------------|
 | Attack cost       | Base fee for a minimal valid transaction                               |
 | Validator cost    | Full CosmWasm execution cost, including heavy contract instantiation   |
-| Gas discrepancy   | ~60,694 gas silently dropped in local baseline test; ~2M+ estimated with crafted input |
+| Gas discrepancy   | Wasm execution gas is dropped from the parent meter; the uncharged amount scales with the sudo call cost, up to the configured gas cap |
 | Affected phase    | `CheckTx` (mempool admission) and `DeliverTx` (block execution)        |
 | Privileged access | None required                                                          |
 | On-chain state    | No persistent state corruption — pure liveness / DoS vector            |
