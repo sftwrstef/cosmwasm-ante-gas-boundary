@@ -12,9 +12,10 @@ an attacker can submit transactions that cause validators to perform
 unbounded Wasm compute work while paying only a small, predictable fee
 based on base account validation cost — not on actual execution cost.
 
-The finding was identified through static analysis and confirmed with a
-reproducible Go test. It was reported privately through a bug bounty
-program and closed on asset-scope grounds. It is published here as
+The finding was identified through static analysis and confirmed with a Go
+test that the author runs locally. That test is not published here; `poc/`
+contains an outline of it. The finding was reported privately through a bug
+bounty program and closed on asset-scope grounds. It is published here as
 defensive security research.
 
 ---
@@ -60,7 +61,7 @@ See [`docs/technical-writeup.md`](docs/technical-writeup.md) for full analysis.
 |-------------------|------------------------------------------------------------------------|
 | Attack cost       | Base fee for a minimal valid transaction                               |
 | Validator cost    | Full CosmWasm execution cost, including heavy contract instantiation   |
-| Gas discrepancy   | ~60,694 gas silently dropped in baseline test; ~2M+ with crafted input |
+| Gas discrepancy   | 60,694 gas uncharged in the author's local test at [`ae5211a`](https://github.com/burnt-labs/abstract-account/commit/ae5211abb25784bd56980a527f110cf2b99578fd): 66,140 used by the contract call, 5,446 charged to the parent meter |
 | Affected phase    | `CheckTx` (mempool admission) and `DeliverTx` (block execution)        |
 | Privileged access | None required                                                          |
 | On-chain state    | No persistent state corruption — pure liveness / DoS vector            |
@@ -70,14 +71,14 @@ See [`docs/technical-writeup.md`](docs/technical-writeup.md) for full analysis.
 ## Repository Contents
 
 ```
-xion-gas-accounting-bypass/
+cosmwasm-ante-gas-boundary/
 ├── README.md                    # This file
 ├── docs/
 │   ├── technical-writeup.md     # Full root cause, impact, and remediation analysis
 │   ├── timeline.md              # Disclosure timeline
 │   └── disclosure-status.md    # Responsible disclosure statement
 ├── poc/
-│   └── ante_dos_test.go         # Reproduction test (research purposes only)
+│   └── ante_dos_test.go         # Test outline (pseudocode, not runnable)
 └── assets/
     └── architecture-notes.md   # Notes on CacheContext and gas meter design
 ```
@@ -91,7 +92,7 @@ xion-gas-accounting-bypass/
 | Affected component    | [`x/abstractaccount/ante.go`](https://github.com/burnt-labs/abstract-account/blob/main/x/abstractaccount/ante.go)                   |
 | Affected repository   | [`burnt-labs/abstract-account`](https://github.com/burnt-labs/abstract-account)                                                     |
 | Affected commit       | [`f37a9c9`](https://github.com/burnt-labs/abstract-account/commit/f37a9c9cd87adb776856a09f846c1e17fc5808fe) (2025-07-25)                                                 |
-| Reproducibility       | Confirmed via Go test in `poc/`                                                                                                      |
+| Reproducibility       | Author's local Go test, rerun 2026-12-24 at [`ae5211a`](https://github.com/burnt-labs/abstract-account/commit/ae5211abb25784bd56980a527f110cf2b99578fd), where `ante.go` is identical to `f37a9c9`. Test not published; outline in `poc/` |
 
 ---
 
@@ -103,6 +104,11 @@ xion-gas-accounting-bypass/
   grounds. The technical finding was not disputed.
 - **2026-03-08 — Public research:** Published here to support protocol teams,
   auditors, and the broader Cosmos/CosmWasm security community.
+- **2026-03-31 — Upstream change:** `burnt-labs/abstract-account` added a
+  parent-meter gas charge after a successful `sudoWithGasLimit` call
+  ([`288466f`](https://github.com/burnt-labs/abstract-account/commit/288466f7de2e2a3b535860ae1759eb06011e2a9e)),
+  first tagged in `v0.1.5`. The commit does not reference this research, and
+  no connection is claimed.
 
 See [`docs/disclosure-status.md`](docs/disclosure-status.md) for the full
 statement.
