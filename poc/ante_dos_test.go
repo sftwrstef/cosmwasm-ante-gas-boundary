@@ -1,11 +1,9 @@
 // ante_dos_test.go
 //
-// Reproduction test for security research purposes only.
-//
-// This file demonstrates the gas accounting boundary failure in the
-// sudoWithGasLimit AnteHandler call path. It is structured as a standard
-// Go test to allow reproducible verification of the root cause described
-// in docs/technical-writeup.md.
+// Test outline for security research purposes only. This file is NOT a
+// runnable test: it contains pseudocode describing how to check for the gas
+// accounting boundary failure in the sudoWithGasLimit AnteHandler call path.
+// See docs/technical-writeup.md for the root cause.
 //
 // This is NOT exploit tooling. It does not target any live network.
 // It is intended for use by protocol teams and auditors performing
@@ -19,16 +17,13 @@
 
 package ante_test
 
-// NOTE: This file is a placeholder stub.
-// The full reproduction test references internal packages from the affected
-// codebase and must be run within the context of that module's source tree.
-//
-// To reproduce:
-//   1. Clone the affected repository at the relevant commit (see README.md).
-//   2. Place this file in the appropriate package directory.
+// To turn this outline into a test:
+//   1. Clone burnt-labs/abstract-account at the affected commit (see README.md).
+//   2. Implement the pseudocode below with that module's keeper and context
+//      setup, in the x/abstractaccount package directory.
 //   3. Run: go test -v -run TestAnteSudoGasAccounting ./...
 //
-// The test validates that:
+// The test should check that:
 //   a. Gas consumed by the Wasm call inside sudoWithGasLimit is NOT
 //      reflected in the parent context's GasMeter after the call.
 //   b. The discrepancy between child meter consumed and parent meter

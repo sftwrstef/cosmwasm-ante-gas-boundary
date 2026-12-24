@@ -134,7 +134,7 @@ The attack cost is bounded by the base fee and minimum gas price for a valid
 transaction. The defender cost is bounded by the full CosmWasm execution cost
 of the targeted contracts.
 
-In the baseline reproduction test, a single transaction path discards
+In local baseline testing (test not published here), a single transaction path discards
 approximately **60,694 gas** from the parent meter. With a contract designed
 to maximize compute in its sudo entrypoint, this gap scales toward the
 configured `sudoWithGasLimit` cap, which may be in the range of **2M+ gas**
@@ -166,6 +166,10 @@ if err == nil {
     commit()
 }
 ```
+
+Upstream added this charge on the success path on 2026-03-31
+([`288466f`](https://github.com/burnt-labs/abstract-account/commit/288466f7de2e2a3b535860ae1759eb06011e2a9e)).
+That change does not charge the parent meter when the sudo call returns an error.
 
 Key points:
 
